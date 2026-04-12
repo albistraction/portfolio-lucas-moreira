@@ -1,5 +1,8 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
+import { LogIn } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 const navItems = [
   { label: "Home", href: "#home" },
@@ -11,6 +14,7 @@ const navItems = [
 
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const navigate = useNavigate();
 
   return (
     <motion.nav
@@ -35,6 +39,14 @@ const Navbar = () => {
               {item.label}
             </a>
           ))}
+          <Button
+            size="sm"
+            onClick={() => navigate("/ticket")}
+            className="gap-2"
+          >
+            <LogIn className="w-4 h-4" />
+            Entrar
+          </Button>
         </div>
 
         {/* Mobile toggle */}
@@ -66,6 +78,14 @@ const Navbar = () => {
               {item.label}
             </a>
           ))}
+          <Button
+            size="sm"
+            onClick={() => { setMobileOpen(false); navigate("/ticket"); }}
+            className="w-full mt-2 gap-2"
+          >
+            <LogIn className="w-4 h-4" />
+            Entrar
+          </Button>
         </motion.div>
       )}
     </motion.nav>
