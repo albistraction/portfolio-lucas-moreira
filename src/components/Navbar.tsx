@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { LogIn } from "lucide-react";
+import { Ticket } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const navItems = [
@@ -44,8 +44,8 @@ const Navbar = () => {
             onClick={() => navigate("/ticket")}
             className="gap-2"
           >
-            <LogIn className="w-4 h-4" />
-            Entrar
+            <Ticket className="w-4 h-4" />
+            Tickets
           </Button>
         </div>
 
@@ -83,8 +83,8 @@ const Navbar = () => {
             onClick={() => { setMobileOpen(false); navigate("/ticket"); }}
             className="w-full mt-2 gap-2"
           >
-            <LogIn className="w-4 h-4" />
-            Entrar
+            <Ticket className="w-4 h-4" />
+            Tickets
           </Button>
         </motion.div>
       )}
