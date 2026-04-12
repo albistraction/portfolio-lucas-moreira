@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -6,18 +6,25 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { ArrowLeft, Mail, Lock, User } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 
 type AuthMode = "login" | "register" | "reset";
 
-const Ticket = () => {
-  const [mode, setMode] = useState<AuthMode>("login");
+const TicketAuth = () => {
+  const { action } = useParams<{ action: string }>();
+  const initialMode: AuthMode = action === "register" ? "register" : action === "reset" ? "reset" : "login";
+  const [mode, setMode] = useState<AuthMode>(initialMode);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [fullName, setFullName] = useState("");
   const [loading, setLoading] = useState(false);
   const { toast } = useToast();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const m: AuthMode = action === "register" ? "register" : action === "reset" ? "reset" : "login";
+    setMode(m);
+  }, [action]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -28,7 +35,7 @@ const Ticket = () => {
       toast({ title: "Erro ao entrar", description: error.message, variant: "destructive" });
     } else {
       toast({ title: "Login realizado com sucesso!" });
-      navigate("/");
+      navigate("/ticket");
     }
   };
 
@@ -82,7 +89,7 @@ const Ticket = () => {
         className="w-full max-w-md"
       >
         <button
-          onClick={() => navigate("/")}
+          onClick={() => navigate("/ticket")}
           className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors mb-8"
         >
           <ArrowLeft className="w-4 h-4" />
@@ -156,7 +163,7 @@ const Ticket = () => {
             {mode === "login" && (
               <button
                 type="button"
-                onClick={() => setMode("reset")}
+                onClick={() => navigate("/ticket/reset")}
                 className="text-xs text-primary hover:underline"
               >
                 Esqueceu a senha?
@@ -172,14 +179,14 @@ const Ticket = () => {
             {mode === "login" ? (
               <>
                 Não tem conta?{" "}
-                <button onClick={() => setMode("register")} className="text-primary hover:underline">
+                <button onClick={() => navigate("/ticket/register")} className="text-primary hover:underline">
                   Criar conta
                 </button>
               </>
             ) : (
               <>
                 Já tem conta?{" "}
-                <button onClick={() => setMode("login")} className="text-primary hover:underline">
+                <button onClick={() => navigate("/ticket/login")} className="text-primary hover:underline">
                   Entrar
                 </button>
               </>
@@ -191,4 +198,4 @@ const Ticket = () => {
   );
 };
 
-export default Ticket;
+export default TicketAuth;
