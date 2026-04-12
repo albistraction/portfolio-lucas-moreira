@@ -1,5 +1,8 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
+import { LogIn } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 const navItems = [
   { label: "Home", href: "#home" },
