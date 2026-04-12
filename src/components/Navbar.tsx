@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Ticket } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -12,9 +11,10 @@ const navItems = [
   { label: "Contato", href: "#contact" },
 ];
 
+const TICKET_URL = "https://ticket.lucasalbino.com";
+
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const navigate = useNavigate();
 
   return (
     <motion.nav
@@ -41,11 +41,13 @@ const Navbar = () => {
           ))}
           <Button
             size="sm"
-            onClick={() => navigate("/ticket")}
+            asChild
             className="gap-2"
           >
-            <Ticket className="w-4 h-4" />
-            Tickets
+            <a href={TICKET_URL} target="_blank" rel="noopener noreferrer">
+              <Ticket className="w-4 h-4" />
+              Tickets
+            </a>
           </Button>
         </div>
 
@@ -80,11 +82,13 @@ const Navbar = () => {
           ))}
           <Button
             size="sm"
-            onClick={() => { setMobileOpen(false); navigate("/ticket"); }}
+            asChild
             className="w-full mt-2 gap-2"
           >
-            <Ticket className="w-4 h-4" />
-            Tickets
+            <a href={TICKET_URL} target="_blank" rel="noopener noreferrer" onClick={() => setMobileOpen(false)}>
+              <Ticket className="w-4 h-4" />
+              Tickets
+            </a>
           </Button>
         </motion.div>
       )}
