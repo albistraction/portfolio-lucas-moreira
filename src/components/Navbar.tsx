@@ -78,6 +78,14 @@ const Navbar = () => {
               {item.label}
             </a>
           ))}
+          <Button
+            size="sm"
+            onClick={() => { setMobileOpen(false); navigate("/ticket"); }}
+            className="w-full mt-2 gap-2"
+          >
+            <LogIn className="w-4 h-4" />
+            Entrar
+          </Button>
         </motion.div>
       )}
     </motion.nav>
