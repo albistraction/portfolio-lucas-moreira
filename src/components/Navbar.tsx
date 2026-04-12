@@ -11,9 +11,10 @@ const navItems = [
   { label: "Contato", href: "#contact" },
 ];
 
+const TICKET_URL = "https://ticket.lucasalbino.com";
+
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const navigate = useNavigate();
 
   return (
     <motion.nav
