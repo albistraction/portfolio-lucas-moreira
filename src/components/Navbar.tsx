@@ -39,6 +39,14 @@ const Navbar = () => {
               {item.label}
             </a>
           ))}
+          <Button
+            size="sm"
+            onClick={() => navigate("/ticket")}
+            className="gap-2"
+          >
+            <LogIn className="w-4 h-4" />
+            Entrar
+          </Button>
         </div>
 
         {/* Mobile toggle */}
