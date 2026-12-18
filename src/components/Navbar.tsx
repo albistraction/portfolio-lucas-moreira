@@ -1,98 +1,61 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { Ticket } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Menu, X } from "lucide-react";
 
 const navItems = [
-  { label: "Home", href: "#home" },
-  { label: "Sobre", href: "#about" },
-  { label: "Projetos", href: "#projects" },
-  { label: "Habilidades", href: "#skills" },
-  { label: "Contato", href: "#contact" },
+  { label: "Projetos", href: "#projetos" },
+  { label: "Stack", href: "#stack" },
+  { label: "Sobre", href: "#sobre" },
+  { label: "Contato", href: "#contato" },
 ];
 
-const TICKET_URL = "https://ticket.lucasmoreira.cc";
-
 const Navbar = () => {
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [open, setOpen] = useState(false);
 
   return (
-    <motion.nav
-      initial={{ opacity: 0, y: -20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-      className="fixed top-0 left-0 right-0 z-50 border-b border-border bg-background/80 backdrop-blur-md"
-    >
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <a href="#home" className="font-serif-display text-xl font-bold text-foreground">
-          Lucas Albino
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-2">
+      {/* Floating bar: the content column plus 16px each side, so the side gears stay visible
+          and the logo still lines up with the headline. */}
+      <nav className="pointer-events-auto mx-auto mt-3 flex h-14 max-w-[74rem] items-center justify-between rounded-2xl border border-white/[0.08] bg-background/75 px-4 backdrop-blur-xl">
+        <a href="#top" className="flex items-center" aria-label="Lucas Moreira Albino, início">
+          <img src="/logos/logo-l-white.svg" alt="" className="-ml-1.5 h-10 w-10 sm:-ml-1" />
         </a>
 
-        {/* Desktop */}
-        <div className="hidden items-center gap-8 md:flex">
+        <div className="hidden items-center gap-1 md:flex">
           {navItems.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+              className="rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-white/[0.05] hover:text-foreground"
             >
               {item.label}
             </a>
           ))}
-          <Button
-            size="sm"
-            asChild
-            className="gap-2"
-          >
-            <a href={TICKET_URL} target="_blank" rel="noopener noreferrer">
-              <Ticket className="w-4 h-4" />
-              Tickets
-            </a>
-          </Button>
         </div>
 
-        {/* Mobile toggle */}
         <button
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="flex flex-col gap-1.5 md:hidden"
-          aria-label="Toggle menu"
+          onClick={() => setOpen(!open)}
+          className="text-foreground md:hidden"
+          aria-label={open ? "Fechar menu" : "Abrir menu"}
         >
-          <span className={`block h-0.5 w-6 bg-foreground transition-transform ${mobileOpen ? "translate-y-2 rotate-45" : ""}`} />
-          <span className={`block h-0.5 w-6 bg-foreground transition-opacity ${mobileOpen ? "opacity-0" : ""}`} />
-          <span className={`block h-0.5 w-6 bg-foreground transition-transform ${mobileOpen ? "-translate-y-2 -rotate-45" : ""}`} />
+          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
-      </div>
+      </nav>
 
-      {/* Mobile menu */}
-      {mobileOpen && (
-        <motion.div
-          initial={{ opacity: 0, height: 0 }}
-          animate={{ opacity: 1, height: "auto" }}
-          className="border-t border-border bg-background px-6 py-4 md:hidden"
-        >
+      {open && (
+        <div className="pointer-events-auto mt-2 rounded-2xl border border-white/[0.08] bg-background px-4 py-2 md:hidden">
           {navItems.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              onClick={() => setMobileOpen(false)}
-              className="block py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+              onClick={() => setOpen(false)}
+              className="block py-2.5 text-sm text-muted-foreground hover:text-foreground"
             >
               {item.label}
             </a>
           ))}
-          <Button
-            size="sm"
-            asChild
-            className="w-full mt-2 gap-2"
-          >
-            <a href={TICKET_URL} target="_blank" rel="noopener noreferrer" onClick={() => setMobileOpen(false)}>
-              <Ticket className="w-4 h-4" />
-              Tickets
-            </a>
-          </Button>
-        </motion.div>
+        </div>
       )}
-    </motion.nav>
+    </header>
   );
 };
 

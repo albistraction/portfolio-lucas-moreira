@@ -1,21 +1,25 @@
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import ProjectsSection from "@/components/ProjectsSection";
-import AboutSection from "@/components/AboutSection";
-import SkillsSection from "@/components/SkillsSection";
+import StackSection from "@/components/StackSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
+import GearsBackground from "@/components/GearsBackground";
+import EasterEgg from "@/components/EasterEgg";
 
 const Index = () => {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="relative min-h-screen">
+      <GearsBackground />
       <Navbar />
-      <HeroSection />
-      <ProjectsSection />
-      <AboutSection />
-      <SkillsSection />
-      <ContactSection />
+      <main>
+        <HeroSection />
+        <ProjectsSection />
+        <StackSection />
+        <ContactSection />
+      </main>
       <Footer />
+      <EasterEgg />
     </div>
   );
 };

@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 210 218" fill="none">
+  <defs><mask id="sf-cut" maskUnits="userSpaceOnUse" x="-10" y="-10" width="226" height="234"><rect x="-10" y="-10" width="226" height="234" fill="#fff"/><path d="M-10 141 H50 C64 141 64 103 78 103 H122 C136 103 136 67 150 67 H216" stroke="#000" stroke-width="7" fill="none"/></mask></defs>
+  <g mask="url(#sf-cut)"><rect x="2" y="58" width="58" height="154" rx="7" fill="#2c3fbf"/><rect x="74" y="30" width="58" height="155" rx="7" fill="#1e88e5"/><rect x="146" y="2" width="58" height="153" rx="7" fill="#1fb6d6"/></g>
+</svg>
