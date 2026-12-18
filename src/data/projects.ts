@@ -4,6 +4,8 @@ export type Project = {
   id: string;
   name: string;
   logo: string;
+  /** Optional cut of the logo for small sizes (the 24px index icon). Falls back to `logo`. */
+  logoSmall?: string;
   /** Tint used behind the logo panel. */
   tint: string;
   tagline: string;
@@ -53,7 +55,8 @@ export const projects: Project[] = [
     id: "tradux",
     name: "Tradux",
     logo: "/logos/tradux.svg",
-    tint: "#18181b",
+    logoSmall: "/logos/tradux-small.svg",
+    tint: "#15171C",
     tagline: "Tradutor de XML por DE-PARA, desenhado num editor visual.",
     description:
       "O autor liga um XSD de origem a um XSD de destino campo a campo, o serviço versiona o mapeamento e qualquer sistema converte o seu XML com uma única chamada HTTP. A conversão sai do código e vira um artefato testado antes de publicar.",

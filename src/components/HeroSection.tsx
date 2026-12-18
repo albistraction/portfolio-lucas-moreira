@@ -62,7 +62,7 @@ const HeroSection = () => {
                   className="grid h-11 w-11 shrink-0 place-items-center rounded-lg ring-1 ring-white/10"
                   style={{ backgroundColor: p.tint }}
                 >
-                  <img src={p.logo} alt="" className="h-6 w-6 object-contain" />
+                  <img src={p.logoSmall ?? p.logo} alt="" className="h-6 w-6 object-contain" />
                 </span>
                 <span className="min-w-0">
                   <span className="block font-medium text-foreground">{p.name}</span>
