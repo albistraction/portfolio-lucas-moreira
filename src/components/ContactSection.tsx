@@ -13,12 +13,12 @@ const ContactSection = () => {
               trabalho, desenvolvo e mantenho sistemas corporativos e integrações.
             </p>
             <p>
-              Nos meus projetos, cuido do banco ao deploy, e também da conta no fim do mês. Foi ela que me fez
-              compilar os três serviços do SisFlow para imagem nativa: a memória caiu de 1.646 MB para 355 MB.
+              Também desenvolvo produtos próprios do início ao fim: modelagem do banco, API, interface, testes e
+              deploy. É onde aprofundo arquitetura de microsserviços, comunicação em tempo real e desempenho.
             </p>
             <p>
-              No Dispeak, o desafio foi outro: passar a tela compartilhada por um servidor de terceiros sem que
-              ele conseguisse ver a imagem. A saída foi cifrar cada quadro no navegador de quem transmite.
+              Procuro entender o problema antes de propor a solução, e prefiro código simples de manter e
+              decisões que possam ser medidas.
             </p>
             <p className="flex items-center gap-2 text-base text-foreground/70">
               <MapPin className="h-4 w-4" />

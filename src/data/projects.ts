@@ -17,6 +17,16 @@ export type Project = {
   tagline: string;
   description: string;
   highlights: string[];
+  /** Measured before/after of an optimization, shown as its own block below the text. */
+  optimization?: {
+    title: string;
+    summary: string;
+    before: string;
+    after: string;
+    unit: string;
+    color: string;
+    rows: { label: string; before: number; after: number }[];
+  };
   stack: Tech[];
   links: { label: string; href: string }[];
 };
@@ -39,8 +49,21 @@ export const projects: Project[] = [
       "Runner local que pega a tarefa da fila e trabalha numa worktree isolada",
       "Workflows com passos de agente, shell, git, aprovação e servidores MCP",
       "Integração com Azure DevOps, GitHub, GitLab e Jenkins",
-      "Três serviços Spring Boot em imagem nativa: de 1.646 MB para 355 MB de memória",
     ],
+    optimization: {
+      title: "78% menos memória com GraalVM",
+      summary:
+        "Os três serviços Spring Boot foram compilados para imagem nativa. O consumo total passou de 1.646 MB para 355 MB.",
+      before: "JVM",
+      after: "Nativo",
+      unit: "MB",
+      color: "#1E88E5",
+      rows: [
+        { label: "Tickets", before: 920, after: 213 },
+        { label: "Autenticação", before: 478, after: 97 },
+        { label: "Notificações", before: 248, after: 45 },
+      ],
+    },
     stack: [tech.java, tech.spring, tech.postgres, tech.redis, tech.rabbitmq, tech.docker, tech.azdo, tech.jenkins, tech.railway, tech.claude, tech.react],
     links: [{ label: "Código no GitHub", href: "https://github.com/albistraction/sisflow-ai" }],
   },

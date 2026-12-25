@@ -1,4 +1,5 @@
 import { ExternalLink } from "lucide-react";
+import OptimizationBlock from "@/components/OptimizationBlock";
 import { projects } from "@/data/projects";
 
 const ProjectsSection = () => {
@@ -99,6 +100,8 @@ const ProjectsSection = () => {
                 </div>
                 </div>
               </div>
+
+              {p.optimization && <OptimizationBlock data={p.optimization} />}
             </article>
           ))}
         </div>
