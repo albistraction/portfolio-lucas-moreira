@@ -4,18 +4,7 @@ import { projects } from "@/data/projects";
 import { tech } from "@/data/stack";
 import TypedName from "@/components/TypedName";
 
-const heroStack = [
-  tech.csharp,
-  tech.aspnet,
-  tech.mvc,
-  tech.blazor,
-  tech.ef,
-  tech.azure,
-  tech.iis,
-  tech.sqlserver,
-  tech.oracle,
-  tech.jenkins,
-];
+const heroStack = [tech.csharp, tech.aspnet, tech.java, tech.spring, tech.sqlserver, tech.oracle];
 
 const HeroSection = () => {
   return (
@@ -24,7 +13,7 @@ const HeroSection = () => {
         <div className="min-w-0">
           <TypedName />
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
-            Desenvolvedor back-end em Gaspar / Blumenau, SC.
+            Desenvolvedor back-end em Gaspar / Blumenau, SC. C#/.NET e Java com Spring Boot.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-3">
@@ -78,7 +67,7 @@ const HeroSection = () => {
 
       {/* Stack strip */}
       <div className="mx-auto mt-20 max-w-6xl">
-        <p className="text-sm text-muted-foreground">Com o que eu trabalho no dia a dia</p>
+        <p className="text-sm text-muted-foreground">Com o que eu mais trabalho</p>
         <div className="mt-5 flex flex-wrap items-center gap-x-8 gap-y-5">
           {heroStack.map((t) => (
             <span key={t.name} className="flex items-center gap-2 text-sm text-foreground/80" title={t.name}>

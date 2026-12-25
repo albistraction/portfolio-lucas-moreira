@@ -1,7 +1,5 @@
 import { stackGroups, type Tech } from "@/data/stack";
 
-const [featured, ...rest] = stackGroups;
-
 const TechItem = ({ tech: t }: { tech: Tech }) => (
   <li>
     <span className="-mx-2 flex items-center gap-3 rounded-md px-2 py-2 transition-colors hover:bg-white/[0.04]">
@@ -19,24 +17,14 @@ const StackSection = () => {
       <div className="mx-auto max-w-6xl">
         <h2 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">Stack</h2>
         <p className="mt-3 max-w-xl text-muted-foreground">
-          O que eu uso no trabalho e nos meus projetos.
+          O que eu mais uso, no trabalho e nos meus projetos.
         </p>
 
-        {/* Microsoft ecosystem: the main block, full width */}
-        <div className="mt-14 border-t border-white/10 pt-5">
-          <h3 className="text-sm font-medium text-foreground">{featured.title}</h3>
-          <ul className="mt-5 grid gap-x-10 gap-y-1 sm:grid-cols-2 lg:grid-cols-4">
-            {featured.items.map((t) => (
-              <TechItem key={t.name} tech={t} />
-            ))}
-          </ul>
-        </div>
-
         <div className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-          {rest.map((group) => (
+          {stackGroups.map((group) => (
             <div key={group.title} className="border-t border-white/10 pt-5">
               <h3 className="text-sm font-medium text-foreground">{group.title}</h3>
-              <ul className="mt-5 space-y-1">
+              <ul className="mt-5 grid grid-cols-2 gap-x-4 gap-y-1 sm:grid-cols-1">
                 {group.items.map((t) => (
                   <TechItem key={t.name} tech={t} />
                 ))}

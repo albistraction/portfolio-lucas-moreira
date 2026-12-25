@@ -6,7 +6,13 @@ export type Project = {
   logo: string;
   /** Optional cut of the logo for small sizes (the 24px index icon). Falls back to `logo`. */
   logoSmall?: string;
-  /** Tint used behind the logo panel. */
+  /** Real product screens with demo data. `mobile` is a tighter crop, readable on a phone. */
+  shot: {
+    desktop: { src: string; width: number; height: number };
+    mobile: { src: string; width: number; height: number };
+    alt: string;
+  };
+  /** Tint used behind the screenshot. */
   tint: string;
   tagline: string;
   description: string;
@@ -20,6 +26,11 @@ export const projects: Project[] = [
     id: "sisflow",
     name: "SisFlow",
     logo: "/logos/sisflow-mark.svg",
+    shot: {
+      desktop: { src: "/projects/sisflow.webp", width: 2104, height: 838 },
+      mobile: { src: "/projects/sisflow-mobile.webp", width: 678, height: 752 },
+      alt: "Board do SisFlow com um card em revisão e, ao lado, os passos do run: agente, commit, push, pull request e mudança de estado.",
+    },
     tint: "#0b1a2e",
     tagline: "Gestão de trabalho com uma esteira de desenvolvimento por IA.",
     description:
@@ -28,6 +39,7 @@ export const projects: Project[] = [
       "Runner local que pega a tarefa da fila e trabalha numa worktree isolada",
       "Workflows com passos de agente, shell, git, aprovação e servidores MCP",
       "Integração com Azure DevOps, GitHub, GitLab e Jenkins",
+      "Três serviços Spring Boot em imagem nativa: de 1.646 MB para 355 MB de memória",
     ],
     stack: [tech.java, tech.spring, tech.postgres, tech.redis, tech.rabbitmq, tech.docker, tech.azdo, tech.jenkins, tech.railway, tech.claude, tech.react],
     links: [{ label: "Código no GitHub", href: "https://github.com/albistraction/sisflow-ai" }],
@@ -36,12 +48,18 @@ export const projects: Project[] = [
     id: "dispeak",
     name: "Dispeak",
     logo: "/logos/dispeak.png",
+    shot: {
+      desktop: { src: "/projects/dispeak.webp", width: 2000, height: 1233 },
+      mobile: { src: "/projects/dispeak-mobile.webp", width: 900, height: 877 },
+      alt: "Dispeak com um vídeo sincronizado, quatro pessoas na sala e uma votação aberta para pausar.",
+    },
     tint: "#151a10",
     tagline: "Salas de voz para conversar e assistir junto com os amigos.",
     description:
       "Voz, chat, transmissão de tela e um player sincronizado na mesma sala. Servidores, canais, amizades e mensagens privadas ficam num só lugar, no navegador ou no cliente nativo para Windows.",
     highlights: [
       "A mídia ao vivo nunca passa pelo backend: voz em WebRTC P2P, tela pelo SFU da Cloudflare",
+      "Tela cifrada quadro a quadro no navegador: o servidor de mídia repassa sem conseguir ver",
       "Supressão de ruído escolhível em AudioWorklet, trocada sem cortar a voz",
       "Várias transmissões lado a lado, cada uma com o próprio volume",
     ],
@@ -56,6 +74,11 @@ export const projects: Project[] = [
     name: "Tradux",
     logo: "/logos/tradux.svg",
     logoSmall: "/logos/tradux-small.svg",
+    shot: {
+      desktop: { src: "/projects/tradux.webp", width: 2000, height: 754 },
+      mobile: { src: "/projects/tradux-mobile.webp", width: 872, height: 602 },
+      alt: "Editor do Tradux com os campos de origem, o DE-PARA para os campos de destino e a regra de repetição de um item.",
+    },
     tint: "#15171C",
     tagline: "Tradutor de XML por DE-PARA, desenhado num editor visual.",
     description:
