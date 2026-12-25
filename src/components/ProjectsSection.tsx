@@ -54,7 +54,7 @@ const ProjectsSection = () => {
                     />
                   </picture>
                 </div>
-                <figcaption className="mt-3 text-sm text-muted-foreground">Demonstração do produto, com dados fictícios.</figcaption>
+                <figcaption className="mt-3 text-sm text-muted-foreground">Tela do app, com dados fictícios.</figcaption>
               </figure>
 
               {/* Text */}
