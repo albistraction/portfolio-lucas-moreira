@@ -75,9 +75,9 @@ export const projects: Project[] = [
     logo: "/logos/tradux.svg",
     logoSmall: "/logos/tradux-small.svg",
     shot: {
-      desktop: { src: "/projects/tradux.webp", width: 2000, height: 754 },
-      mobile: { src: "/projects/tradux-mobile.webp", width: 872, height: 602 },
-      alt: "Editor do Tradux com os campos de origem, o DE-PARA para os campos de destino e a regra de repetição de um item.",
+      desktop: { src: "/projects/tradux.webp", width: 2200, height: 1288 },
+      mobile: { src: "/projects/tradux-mobile.webp", width: 1000, height: 538 },
+      alt: "Editor do Tradux com os campos de origem, o DE-PARA para o destino, a regra de um item e, embaixo, o XML gerado com o teste aprovado.",
     },
     tint: "#15171C",
     tagline: "Tradutor de XML por DE-PARA, desenhado num editor visual.",
@@ -86,6 +86,8 @@ export const projects: Project[] = [
     highlights: [
       "Microsserviço multiempresa e sem estado, com snapshots em MongoDB",
       "Regras tipadas, coleções e tabelas de referência no editor",
+      "Assistente com Claude que propõe o DE-PARA; o editor valida antes de aceitar",
+      "Várias versões de layout no mesmo template, identificadas pelo próprio XML",
       "Saída sempre validada contra o XSD de destino",
     ],
     stack: [tech.csharp, tech.net10, tech.aspnet, tech.mongodb, tech.docker, tech.otel],
